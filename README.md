@@ -69,6 +69,7 @@ To get started with this project, follow the instructions below.
   npm run test
   npm run test:e2e
   ```
+   The e2e suite uses a reusable MongoDB Testcontainers harness under [test/e2e](test/e2e). It requires Docker or another compatible container runtime.
 
 4. **Test Deployment (on vercel):**
    Go to vercel and import you git repo might not work sometimes. ( usually 404 error cuz we ignore the /dist folder in .gitignore )
@@ -90,6 +91,11 @@ src/
 ├── users/
 test/
 ├── e2e/
+│   ├── setup.ts
+│   ├── teardown.ts
+│   └── utils/
+│       ├── db.ts
+│       └── test-app.ts
 ```
 
 ## Contributing
