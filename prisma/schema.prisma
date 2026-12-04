@@ -16,3 +16,19 @@ model InboxEntry {
   @@id([eventId, handlerId])
   @@map("inbox_entries")
 }
+
+model OutboxEvent {
+  id            String    @id @db.Uuid
+  type          String
+  version       Int
+  partitionKey  String?   @map("partition_key")
+  envelope      Json
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(3)
+  attempts      Int       @default(0)
+  nextAttemptAt DateTime  @default(now()) @map("next_attempt_at") @db.Timestamptz(3)
+  lastError     String?   @map("last_error")
+
+  @@index([publishedAt, nextAttemptAt])
+  @@map("outbox_events")
+}

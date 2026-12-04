@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "outbox_events" ALTER COLUMN "created_at" SET DATA TYPE TIMESTAMPTZ(3),
+ALTER COLUMN "published_at" SET DATA TYPE TIMESTAMPTZ(3),
+ALTER COLUMN "next_attempt_at" SET DATA TYPE TIMESTAMPTZ(3);

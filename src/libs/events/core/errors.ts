@@ -17,3 +17,13 @@ export class NonRetryableError extends Error {
     this.name = 'NonRetryableError';
   }
 }
+
+export class InvalidEventPayloadError extends Error {
+  constructor(
+    readonly eventType: string,
+    readonly reason: string,
+  ) {
+    super(`Invalid payload for event "${eventType}": ${reason}`);
+    this.name = 'InvalidEventPayloadError';
+  }
+}
