@@ -28,9 +28,6 @@ export async function truncateTables(prisma: PrismaService): Promise<void> {
 export async function createTestApp(): Promise<TestAppContext> {
   requireDatabaseUrl();
   process.env.APP_ENVIRONMENT = 'Development';
-  process.env.AUTH_TOKEN_SECRET = 'e2e-auth-token-secret';
-  process.env.AUTH_REFRESH_TOKEN_SECRET = 'e2e-refresh-token-secret';
-  process.env.RESET_PASSWORD_SECRET = 'e2e-reset-password-secret';
   process.env.PORT = '0';
   process.env.BASE_URL = 'http://localhost:0';
   process.env.ALLOWED_ORIGINS = '';

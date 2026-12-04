@@ -2,10 +2,6 @@ export type AppEnvironment = 'Development' | 'Staging' | 'Production';
 
 export type AppConfig = {
   appEnvironment: AppEnvironment;
-  authTokenSecret: string | undefined;
-  authRefreshTokenSecret: string | undefined;
-  googleClientId: string | undefined;
-  resetPasswordSecret: string | undefined;
 };
 
 export type ServerConfig = {

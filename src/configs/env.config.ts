@@ -5,10 +5,6 @@ export function loadEnvConfigs(): EnvironmentConfigs {
     appConfig: {
       appEnvironment:
         (process.env.APP_ENVIRONMENT as AppEnvironment) || 'Development',
-      authTokenSecret: process.env.AUTH_TOKEN_SECRET,
-      authRefreshTokenSecret: process.env.AUTH_REFRESH_TOKEN_SECRET,
-      googleClientId: process.env.GOOGLE_CLIENT_ID,
-      resetPasswordSecret: process.env.RESET_PASSWORD_SECRET,
     },
     serverConfig: {
       port: Number(process.env.PORT) || 8080,
