@@ -4,7 +4,6 @@ import { Logger, ValidationPipe } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { loadEnvConfigs } from './configs/env.config';
 import { buildAPIDocs } from './configs/api-docs.config';
-import { setUpWebPageHosting } from './configs/webpage-hosting';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -20,7 +19,6 @@ async function bootstrap() {
     }),
   );
   buildAPIDocs(app, appConfig.appEnvironment);
-  setUpWebPageHosting(app);
 
   const PORT = serverConfig.port;
 
