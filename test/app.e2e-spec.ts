@@ -1,8 +1,6 @@
 import type { INestApplication } from '@nestjs/common';
-import request from 'supertest';
+import * as request from 'supertest';
 import { closeTestApp, setupTestApp } from './e2e/setup';
-import { teardownTestDatabase } from './e2e/teardown';
-import { resetDatabase } from './e2e/utils/db';
 
 jest.setTimeout(120000);
 
@@ -14,16 +12,10 @@ describe('App e2e', () => {
     app = testContext.app;
   });
 
-  beforeEach(async () => {
-    await resetDatabase();
-  });
-
   afterAll(async () => {
     if (app) {
       await closeTestApp(app);
     }
-
-    await teardownTestDatabase();
   });
 
   it('returns the wrapped app hello output', () => {

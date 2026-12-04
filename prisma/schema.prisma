@@ -1,0 +1,18 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model InboxEntry {
+  eventId     String   @map("event_id") @db.Uuid
+  handlerId   String   @map("handler_id")
+  processedAt DateTime @default(now()) @map("processed_at")
+
+  @@id([eventId, handlerId])
+  @@map("inbox_entries")
+}

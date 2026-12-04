@@ -18,15 +18,7 @@ export type ServerConfig = {
   baseUrl: string;
 };
 
-export type DatabaseConfig = {
-  username: string;
-  password: string;
-  clusterUrl: string;
-  appDatabaseName: string;
-};
-
 export type EnvironmentConfigs = {
   appConfig: AppConfig;
   serverConfig: ServerConfig;
-  databaseConfig: DatabaseConfig;
 };
