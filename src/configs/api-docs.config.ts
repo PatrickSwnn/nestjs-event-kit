@@ -7,17 +7,6 @@ export function buildAPIDocs(app: INestApplication, env: AppEnvironment) {
   const config = new DocumentBuilder()
     .setTitle('API Documentation')
     .setVersion('1.0')
-    .addBearerAuth(
-      {
-        type: 'http',
-        scheme: 'bearer',
-        bearerFormat: 'JWT',
-        name: 'Authorization',
-        description: 'Enter JWT token',
-        in: 'header',
-      },
-      'bearer-token',
-    )
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

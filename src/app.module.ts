@@ -48,7 +48,7 @@ function readTransportEnv(config: ConfigService) {
     AuthModule,
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
-      exclude: ['/api*', '/web-page'],
+      exclude: ['/api*'],
     }),
   ],
   controllers: [AppController],
