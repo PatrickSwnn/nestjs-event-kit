@@ -6,6 +6,7 @@
     "dist",
     "prisma.config.ts",
     "**/*spec.ts",
-    "src/**/testing/**"
+    "src/**/testing/**",
+    "src/**/*-test-broker.ts"
   ]
 }

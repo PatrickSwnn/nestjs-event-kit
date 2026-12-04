@@ -36,7 +36,7 @@ export interface EventsModuleAsyncOptions
 const CORE_PROVIDERS: Provider[] = [
   {
     provide: EventTransport,
-    useFactory: (options: EventsModuleOptions) =>
+    useFactory: async (options: EventsModuleOptions) =>
       createTransport(options.transport),
     inject: [EVENTS_OPTIONS],
   },
