@@ -1,4 +1,4 @@
-import { AppEnvironment, EnvironmentConfigs } from './types/env';
+import type { AppEnvironment, EnvironmentConfigs } from './types/env';
 
 export function loadEnvConfigs(): EnvironmentConfigs {
   return {
@@ -23,10 +23,10 @@ export function loadEnvConfigs(): EnvironmentConfigs {
       baseUrl: process.env.BASE_URL || `http://localhost:8080`,
     },
     databaseConfig: {
-      username: process.env.MONGO_USERNAME,
-      password: process.env.MONGO_PASSWORD,
-      clusterUrl: process.env.MONGO_CLUSTER_URI,
-      appDatabaseName: process.env.MONGO_DB_NAME,
+      username: process.env.MONGO_USERNAME ?? '',
+      password: process.env.MONGO_PASSWORD ?? '',
+      clusterUrl: process.env.MONGO_CLUSTER_URI ?? '',
+      appDatabaseName: process.env.MONGO_DB_NAME ?? '',
     },
   };
 }

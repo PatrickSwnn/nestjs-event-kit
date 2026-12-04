@@ -21,7 +21,9 @@ import { PulsarEventBus } from './pulsar.event-bus';
         inMemoryEventBus: InMemoryEventBus,
         pulsarEventBus: PulsarEventBus,
       ) => {
-        const driver = (process.env.EVENT_BUS_DRIVER ?? 'in-memory').toLowerCase();
+        const driver = (
+          process.env.EVENT_BUS_DRIVER ?? 'in-memory'
+        ).toLowerCase();
         return driver === 'pulsar' ? pulsarEventBus : inMemoryEventBus;
       },
       inject: [InMemoryEventBus, PulsarEventBus],

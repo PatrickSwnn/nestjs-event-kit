@@ -1,5 +1,6 @@
-import { INestApplication } from '@nestjs/common';
-import { createTestApp, TestAppContext } from './utils/test-app';
+import type { INestApplication } from '@nestjs/common';
+import type { TestAppContext } from './utils/test-app';
+import { createTestApp } from './utils/test-app';
 
 export async function setupTestApp(): Promise<TestAppContext> {
   return createTestApp();

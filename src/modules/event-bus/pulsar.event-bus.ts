@@ -1,29 +1,27 @@
-import {
-  Injectable,
-  Logger,
-  OnModuleDestroy,
-  OnModuleInit,
-} from '@nestjs/common';
+import type { OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import * as Pulsar from 'pulsar-client';
-import { Event, EventBus } from './event-bus.';
+import type { Event, EventBus } from './event-bus.';
 
-type EventHandler<T extends Event, R = void> = (
-  event: T,
-) => R | Promise<R>;
+type EventHandler<T extends Event, R = void> = (event: T) => R | Promise<R>;
 
 @Injectable()
 export class PulsarEventBus implements EventBus, OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(PulsarEventBus.name);
   private readonly serviceUrl =
     process.env.PULSAR_SERVICE_URL ?? 'pulsar://localhost:6650';
-  private readonly topicPrefix = process.env.PULSAR_TOPIC_PREFIX ?? 'event-engine';
+  private readonly topicPrefix =
+    process.env.PULSAR_TOPIC_PREFIX ?? 'event-engine';
   private readonly subscriptionPrefix =
     process.env.PULSAR_SUBSCRIPTION_PREFIX ?? 'event-engine-sub';
 
   private client: Pulsar.Client | null = null;
   private readonly producers = new Map<string, Pulsar.Producer>();
   private readonly consumers = new Map<string, Pulsar.Consumer>();
-  private readonly handlers = new Map<string, Set<EventHandler<Event, unknown>>>();
+  private readonly handlers = new Map<
+    string,
+    Set<EventHandler<Event, unknown>>
+  >();
   private readonly consumerLoops = new Map<string, Promise<void>>();
 
   async onModuleInit(): Promise<void> {
@@ -141,7 +139,7 @@ export class PulsarEventBus implements EventBus, OnModuleInit, OnModuleDestroy {
         try {
           const payload = JSON.parse(message.getData().toString()) as Event;
           await this.dispatch(eventName, payload);
-          consumer.acknowledge(message);
+          void consumer.acknowledge(message);
         } catch (error) {
           this.logger.error(
             `Failed to process event ${eventName}: ${(error as Error).message}`,

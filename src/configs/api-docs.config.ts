@@ -1,6 +1,6 @@
-import { INestApplication } from '@nestjs/common';
+import type { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { AppEnvironment } from './types/env';
+import type { AppEnvironment } from './types/env';
 
 export function buildAPIDocs(app: INestApplication, env: AppEnvironment) {
   if (env === 'Production') return;

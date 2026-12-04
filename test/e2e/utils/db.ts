@@ -1,5 +1,6 @@
 import { MongoClient } from 'mongodb';
-import { GenericContainer, StartedTestContainer } from 'testcontainers';
+import type { StartedTestContainer } from 'testcontainers';
+import { GenericContainer } from 'testcontainers';
 
 export type TestDbConfig = {
   username: string;

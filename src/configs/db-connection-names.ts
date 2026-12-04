@@ -1,1 +1,1 @@
-export const APP_DB_CONNECTION_NAME = 'CraftStoryDev'
+export const APP_DB_CONNECTION_NAME = 'CraftStoryDev';

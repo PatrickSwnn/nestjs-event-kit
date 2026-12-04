@@ -1,4 +1,4 @@
-import { Event } from '../../event-bus/event-bus.';
+import type { Event } from '../../event-bus/event-bus.';
 
 export interface UserSignedUpPayload {
   userId: string;

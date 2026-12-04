@@ -1,6 +1,9 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { Test, TestingModule } from '@nestjs/testing';
-import { startTestDatabase, TestDbConfig } from './db';
+import type { INestApplication } from '@nestjs/common';
+import { ValidationPipe } from '@nestjs/common';
+import type { TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
+import type { TestDbConfig } from './db';
+import { startTestDatabase } from './db';
 
 export type TestAppContext = {
   app: INestApplication;

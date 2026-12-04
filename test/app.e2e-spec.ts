@@ -1,4 +1,4 @@
-import { INestApplication } from '@nestjs/common';
+import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { closeTestApp, setupTestApp } from './e2e/setup';
 import { teardownTestDatabase } from './e2e/teardown';

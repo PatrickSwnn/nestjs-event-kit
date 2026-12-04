@@ -1,6 +1,7 @@
-import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import type { OnModuleInit } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { EventBus } from '../../event-bus/event-bus.';
-import { UserSignedUpEvent } from '../events/user-signed-up.event';
+import type { UserSignedUpEvent } from '../events/user-signed-up.event';
 
 @Injectable()
 export class UserSignedUpListener implements OnModuleInit {

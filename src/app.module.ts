@@ -20,16 +20,16 @@ const { databaseConfig } = loadEnvConfigs();
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: '.env'
+      envFilePath: '.env',
     }),
     MongooseModule.forRootAsync({
       connectionName: databaseConfig.appDatabaseName,
       useFactory: () => ({
         uri: buildMongoUri(
           databaseConfig.clusterUrl,
-          databaseConfig.appDatabaseName
-        )
-      })
+          databaseConfig.appDatabaseName,
+        ),
+      }),
     }),
     EventBusModule,
     EmailModule,
@@ -45,12 +45,12 @@ const { databaseConfig } = loadEnvConfigs();
     AppService,
     {
       provide: APP_INTERCEPTOR,
-      useClass: TransformInterceptor
+      useClass: TransformInterceptor,
     },
     {
       provide: APP_FILTER,
-      useClass: AllExceptionsFilter
-    }
+      useClass: AllExceptionsFilter,
+    },
   ],
 })
 export class AppModule {}

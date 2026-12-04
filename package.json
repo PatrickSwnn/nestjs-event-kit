@@ -38,7 +38,8 @@
     "mongoose": "^8.9.3",
     "pulsar-client": "^1.16.0",
     "reflect-metadata": "^0.2.0",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nestjs/cli": "^10.0.0",

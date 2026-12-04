@@ -5,7 +5,7 @@ export interface EventBus {
 
   onEvent<T extends Event, R = void>(
     eventName: string,
-    handler: (event: T) => R | Promise<R>
+    handler: (event: T) => R | Promise<R>,
   ): () => void;
 }
 

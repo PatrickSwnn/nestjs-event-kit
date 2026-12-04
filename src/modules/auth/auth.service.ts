@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { EventBus } from '../event-bus/event-bus.';
-import { CreateUserDto } from '../user/dto/create-user.dto';
+import type { CreateUserDto } from '../user/dto/create-user.dto';
 import { UserService } from '../user/user.service';
-import { SignUpDto } from './dto/sign-up.dto';
+import type { SignUpDto } from './dto/sign-up.dto';
 import { UserSignedUpEvent } from './events/user-signed-up.event';
 
 @Injectable()

@@ -1,5 +1,5 @@
-import { Injectable } from "@nestjs/common";
-import { Event, EventBus } from "./event-bus.";
+import { Injectable } from '@nestjs/common';
+import type { Event, EventBus } from './event-bus.';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 
 @Injectable()
@@ -16,9 +16,10 @@ export class InMemoryEventBus implements EventBus {
 
   onEvent<T extends Event, R = void>(
     eventName: string,
-    handler: (event: T) => R | Promise<R>
+    handler: (event: T) => R | Promise<R>,
   ): () => void {
-    this.eventEmitter.on(eventName, handler);
-    return () => this.eventEmitter.off(eventName, handler);
+    const listener = (event: T) => void handler(event);
+    this.eventEmitter.on(eventName, listener);
+    return () => this.eventEmitter.off(eventName, listener);
   }
 }
