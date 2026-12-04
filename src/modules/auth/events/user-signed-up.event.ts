@@ -1,14 +1,15 @@
-import type { Event } from '../../event-bus/event-bus.';
+import { z } from 'zod';
+import type { PayloadOf } from '../../../libs/events/core/define-event';
+import { defineEvent } from '../../../libs/events/core/define-event';
 
-export interface UserSignedUpPayload {
-  userId: string;
-  email: string;
-  fullName: string;
-}
+export const UserSignedUp = defineEvent({
+  type: 'user.signed_up',
+  version: 1,
+  schema: z.object({
+    userId: z.string().uuid(),
+    email: z.string().email(),
+    fullName: z.string().min(1),
+  }),
+});
 
-export class UserSignedUpEvent implements Event {
-  readonly name = 'user.signed_up';
-  readonly timestamp = new Date();
-
-  constructor(readonly payload: UserSignedUpPayload) {}
-}
+export type UserSignedUp = PayloadOf<typeof UserSignedUp>;

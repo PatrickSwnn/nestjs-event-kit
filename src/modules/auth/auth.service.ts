@@ -1,31 +1,36 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { EventBus } from '../event-bus/event-bus.';
-import type { CreateUserDto } from '../user/dto/create-user.dto';
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../../libs/database/prisma.service';
+import { EventPublisher } from '../../libs/events/core/event-publisher';
 import { UserService } from '../user/user.service';
 import type { SignUpDto } from './dto/sign-up.dto';
-import { UserSignedUpEvent } from './events/user-signed-up.event';
+import { UserSignedUp } from './events/user-signed-up.event';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly userService: UserService,
-    @Inject('EventBus') private readonly eventBus: EventBus,
+    private readonly prisma: PrismaService,
+    private readonly users: UserService,
+    private readonly events: EventPublisher,
   ) {}
 
   async signUp(signUpDto: SignUpDto) {
-    const newUser = this.userService.create(signUpDto as CreateUserDto);
+    const user = await this.prisma.$transaction(async (tx) => {
+      const created = await this.users.create(tx, {
+        email: signUpDto.email,
+        fullName: signUpDto.fullName,
+      });
+      await this.events.publish(
+        UserSignedUp,
+        {
+          userId: created.id,
+          email: created.email,
+          fullName: created.fullName,
+        },
+        { tx, partitionKey: created.id },
+      );
+      return created;
+    });
 
-    await this.eventBus.emit(
-      new UserSignedUpEvent({
-        userId: newUser.id,
-        email: newUser.email,
-        fullName: newUser.fullName,
-      }),
-    );
-
-    return {
-      message: 'User signed up successfully',
-      user: newUser,
-    };
+    return { message: 'User signed up successfully', user };
   }
 }

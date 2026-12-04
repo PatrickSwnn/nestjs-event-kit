@@ -1,32 +1,41 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import { randomUUID } from 'crypto';
-import type { CreateUserDto } from './dto/create-user.dto';
-import type { User } from './entities/user.entity';
+import { PrismaService } from '../../libs/database/prisma.service';
+import type { TransactionClient } from '../../libs/database/transaction-client';
+import { Prisma } from '../../generated/prisma/client';
+import type { User } from '../../generated/prisma/client';
+
+export interface CreateUserInput {
+  email: string;
+  fullName: string;
+}
+
+const UNIQUE_CONSTRAINT_VIOLATION = 'P2002';
+
+function isUniqueViolation(error: unknown): boolean {
+  return (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === UNIQUE_CONSTRAINT_VIOLATION
+  );
+}
 
 @Injectable()
 export class UserService {
-  private readonly usersByEmail = new Map<string, User>();
+  constructor(private readonly prisma: PrismaService) {}
 
-  create(createUserDto: CreateUserDto): User {
-    const existingUser = this.usersByEmail.get(
-      createUserDto.email.toLowerCase(),
-    );
-    if (existingUser) {
-      throw new ConflictException('User with this email already exists');
+  async create(tx: TransactionClient, input: CreateUserInput): Promise<User> {
+    try {
+      return await tx.user.create({
+        data: { email: input.email, fullName: input.fullName },
+      });
+    } catch (error) {
+      if (isUniqueViolation(error)) {
+        throw new ConflictException('User with this email already exists');
+      }
+      throw error;
     }
-
-    const user: User = {
-      id: randomUUID(),
-      email: createUserDto.email.toLowerCase(),
-      fullName: createUserDto.fullName,
-      createdAt: new Date(),
-    };
-
-    this.usersByEmail.set(user.email, user);
-    return user;
   }
 
-  findAll(): User[] {
-    return Array.from(this.usersByEmail.values());
+  findAll(): Promise<User[]> {
+    return this.prisma.user.findMany({ orderBy: { createdAt: 'asc' } });
   }
 }

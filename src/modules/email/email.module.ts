@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { EmailService } from './email.service';
-import { UserSignedUpEmailListener } from './listeners/user-signed-up-email.listener';
+import { SendWelcomeEmail } from './handlers/send-welcome-email.handler';
 
 @Module({
-  providers: [EmailService, UserSignedUpEmailListener],
+  providers: [EmailService, SendWelcomeEmail],
   exports: [EmailService],
 })
 export class EmailModule {}

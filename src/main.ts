@@ -8,6 +8,7 @@ import { setUpWebPageHosting } from './configs/webpage-hosting';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.enableShutdownHooks();
   app.setGlobalPrefix('api');
   const { appConfig, serverConfig } = loadEnvConfigs();
 

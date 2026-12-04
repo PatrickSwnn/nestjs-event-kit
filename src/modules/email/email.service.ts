@@ -4,6 +4,7 @@ export interface SendEmailInput {
   to: string;
   subject: string;
   body: string;
+  idempotencyKey: string;
 }
 
 @Injectable()
