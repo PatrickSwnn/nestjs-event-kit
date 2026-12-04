@@ -16,7 +16,7 @@ services:
 
   pulsar:
     image: apachepulsar/pulsar:4.0.4
-    command: bin/pulsar standalone --no-functions-worker --no-stream-storage
+    command: bin/pulsar standalone --no-functions-worker --no-stream-storage --wipe-data
     environment:
       PULSAR_MEM: -Xms256m -Xmx512m -XX:MaxDirectMemorySize=256m
       PULSAR_PREFIX_delayedDeliveryEnabled: 'true'
